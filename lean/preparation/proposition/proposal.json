@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be an alphabet and $w=(w_i)_{i\\in\\mathbb{N}}$ an infinite word over $A$, indexed from zero.",
+      "id": "infinite-word",
+      "lean_fragment": "∀ (alphabet : Type) (w : ℕ → alphabet),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The infinite word $w$ is ultimately periodic if there exist $s,p\\in\\mathbb{N}$ with $p>0$ such that $w_{i+p}=w_i$ for every $i\\geq s$.",
+      "id": "ultimate-periodicity",
+      "lean_fragment": "    (¬ ∃ (start period : ℕ), 0 < period ∧\n      ∀ i : ℕ, start ≤ i → w (i + period) = w i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty finite factor is a consecutive word $u=w_s w_{s+1}\\cdots w_{s+n-1}$, where $s\\in\\mathbb{N}$ and $n\\geq 1$.",
+      "id": "positive-contiguous-factor",
+      "lean_fragment": "    ∀ budget : ℕ, ∃ (start len : ℕ), 0 < len ∧\n      ∀ blocks : List (List alphabet),\n        blocks.flatten = (List.range len).map (fun i => w (start + i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A palindrome is a finite word equal to its reversal. The palindromic length $\\operatorname{PL}(u)$ is the least number of nonempty palindromes whose concatenation is $u$.",
+      "id": "palindromic-length",
+      "lean_fragment": "      ∀ blocks : List (List alphabet),\n        blocks.flatten = (List.range len).map (fun i => w (start + i)) →\n        (∀ block ∈ blocks, block ≠ [] ∧ block.reverse = block) →\n        budget < blocks.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture. For every infinite word $w$ that is not ultimately periodic and every $K\\in\\mathbb{N}$, there exist $s\\in\\mathbb{N}$ and $n\\geq 1$ such that $$\\operatorname{PL}(w_s w_{s+1}\\cdots w_{s+n-1})>K.$$",
+      "id": "unboundedness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (alphabet : Type) (w : ℕ → alphabet),\n    (¬ ∃ (start period : ℕ), 0 < period ∧\n      ∀ i : ℕ, start ≤ i → w (i + period) = w i) →\n    ∀ budget : ℕ, ∃ (start len : ℕ), 0 < len ∧\n      ∀ blocks : List (List alphabet),\n        blocks.flatten = (List.range len).map (fun i => w (start + i)) →\n        (∀ block ∈ blocks, block ≠ [] ∧ block.reverse = block) →\n        budget < blocks.length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4851d62abbd075803d2c9a43a62815c05bd073d4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target chooses a nonempty consecutive factor for each proposed bound and requires every palindromic decomposition of that factor to exceed it.",
+      "credit": "Anna E. Frid attributes the conjecture to her 2013 article with Svetlana Puzynina and Luca Q. Zamboni. Her 2018 abstract reports their proof for infinite words avoiding a fixed power.",
+      "motivation": "The conjecture asks whether a uniform upper bound on the minimum number of palindrome blocks for all finite factors forces an infinite word to be ultimately periodic.",
+      "statement": "Conjecture. For every infinite word $w$ that is not ultimately periodic and every $K\\in\\mathbb{N}$, there exist $s\\in\\mathbb{N}$ and $n\\geq 1$ such that $$\\operatorname{PL}(w_s w_{s+1}\\cdots w_{s+n-1})>K.$$",
+      "title": "Frid–Puzynina–Zamboni conjecture on unbounded factor palindromic length"
+    },
+    "zh": {
+      "contribution": "冻结目标把无界性展开为逐个预算的见证条件。每个预算对应一个非空连续因子，该因子的任意回文分解都必须使用更多回文块。",
+      "credit": "Anna E. Frid 在 2018 年 Numeration 摘要中将猜想归于她与 Svetlana Puzynina 和 Luca Q. Zamboni 合著的 2013 年论文，并报告该文证明了避开某个固定整数幂的无限词的情形。",
+      "motivation": "这个猜想问，如果一个无限词的所有有限因子都能用统一有界数量的回文块拼接，那么这个无限词是否必然最终周期。",
+      "statement": "猜想。对每个非最终周期的无限词 $w$ 及每个 $K\\in\\mathbb{N}$，存在 $s\\in\\mathbb{N}$ 和 $n\\geq 1$，使得 $$\\operatorname{PL}(w_s w_{s+1}\\cdots w_{s+n-1})>K.$$",
+      "title": "Frid–Puzynina–Zamboni 关于因子回文长度无界性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142643-2827-FridPuzyninaZamboniUnboundedFactorPalindromicLength",
+  "review_scope": {
+    "boundary_cases": "The positive period excludes the identity shift. The positive factor length excludes the empty factor, whose empty decomposition has count zero. Budget zero and factor start zero are both allowed.",
+    "correspondence": {
+      "conclusion": "For every natural-number bound there is a nonempty factor whose palindromic length is strictly greater than the bound.",
+      "correspondence": "For any selected factor, its singleton blocks provide one admissible decomposition. All admissible block counts exceed the budget exactly when their minimum exceeds it.",
+      "definitions": "Natural-number indexing presents a one-sided infinite word. A finite factor is the list of successive letters from its start. Palindromic length is the minimum count of nonempty palindrome blocks forming that list.",
+      "hypotheses": "The word is not ultimately periodic. The period in the negated existence condition is positive and must work at every index from the eventual start onward.",
+      "reviewer": "site-review-oATpLYk9euRpFkR01AKAZHH1HvYSwviIjpzKsEBu8CY",
+      "scope": "This is the general conjecture restated on printed page nine. The same contribution’s even and odd Fibonacci-prefix questions use a fixed word and prescribed prefix lengths.",
+      "source_statement": "Printed page nine of Anna E. Frid’s 2018 Numeration abstract states Conjecture One for the factors of every infinite word that is not ultimately periodic."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses standard natural-number, function and list operations. The target definition needs no external theorem.",
+    "domains": "The given alphabet supplies the letters. Words are functions on the natural numbers, and finite words and their ordered decompositions are represented as lists.",
+    "nonvacuity": "One-letter decompositions exist for every finite factor. The binary word that marks exactly the powers of two has no eventual period.",
+    "preparer": "site-publication-4851d62abbd075803d2c9a43a62815c05bd073d4",
+    "reviewer": "site-review-oATpLYk9euRpFkR01AKAZHH1HvYSwviIjpzKsEBu8CY",
+    "source_sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051",
+    "target_digest": "fd67b0796bbca9bed21c5231e8b565686144eb919748fe94c8c9ea65e47423a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna E. Frid",
+      "Svetlana Puzynina",
+      "Luca Q. Zamboni"
+    ],
+    "locator": "Frid, Representations of palindromes in the Fibonacci word, Numeration 2018, printed page nine, Conjecture One, its preceding definition and following attribution paragraph. Reference five is listed on printed page twelve.",
+    "path": "README.md",
+    "prior_credit": "Anna E. Frid explicitly attributes this conjecture to her 2013 paper with Svetlana Puzynina and Luca Q. Zamboni, On palindromic factorization of words. The same paragraph records their proof for words avoiding a fixed integer power. The 2018 abstract gives the complete restated conjecture and identifies the original article in its bibliography.",
+    "revision": "4851d62abbd075803d2c9a43a62815c05bd073d4",
+    "sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051"
+  },
+  "source_digest": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051",
+  "sources": {
+    "README.md": {
+      "sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (alphabet : Type) (w : ℕ → alphabet),\n    (¬ ∃ (start period : ℕ), 0 < period ∧\n      ∀ i : ℕ, start ≤ i → w (i + period) = w i) →\n    ∀ budget : ℕ, ∃ (start len : ℕ), 0 < len ∧\n      ∀ blocks : List (List alphabet),\n        blocks.flatten = (List.range len).map (fun i => w (start + i)) →\n        (∀ block ∈ blocks, block ≠ [] ∧ block.reverse = block) →\n        budget < blocks.length\n",
+    "state": "preparing",
+    "target_digest": "fd67b0796bbca9bed21c5231e8b565686144eb919748fe94c8c9ea65e47423a6"
+  },
+  "target_id": "proposition"
+}
