@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142643-2827-FridPuzyninaZamboniUnboundedFactorPalindromicLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Conjecture. For every infinite word $w$ that is not ultimately periodic and every $K\\in\\mathbb{N}$, there exist $s\\in\\mathbb{N}$ and $n\\geq 1$ such that $$\\operatorname{PL}(w_s w_{s+1}\\cdots w_{s+n-1})>K.$$",
+          "title": "Frid–Puzynina–Zamboni conjecture on unbounded factor palindromic length",
+          "value": "A resolution would determine whether the factors of every infinite word that is not ultimately periodic require arbitrarily many palindromes in their shortest palindromic factorizations. It connects a global factorization bound with ultimate periodicity."
+        },
+        "zh": {
+          "statement": "猜想。对每个非最终周期的无限词 $w$ 及每个 $K\\in\\mathbb{N}$，存在 $s\\in\\mathbb{N}$ 和 $n\\geq 1$，使得 $$\\operatorname{PL}(w_s w_{s+1}\\cdots w_{s+n-1})>K.$$",
+          "title": "Frid–Puzynina–Zamboni 关于因子回文长度无界性的猜想",
+          "value": "解决该猜想将确定每个非最终周期无限词的因子在最短回文分解中是否需要任意多的回文块，揭示全体因子的回文长度界与最终周期性之间的关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna E. Frid",
+          "Svetlana Puzynina",
+          "Luca Q. Zamboni"
+        ],
+        "locator": "Frid, Representations of palindromes in the Fibonacci word, Numeration 2018, printed page nine, Conjecture One, its preceding definition and following attribution paragraph. Reference five is listed on printed page twelve.",
+        "path": "README.md",
+        "prior_credit": "Anna E. Frid explicitly attributes this conjecture to her 2013 paper with Svetlana Puzynina and Luca Q. Zamboni, On palindromic factorization of words. The same paragraph records their proof for words avoiding a fixed integer power. The 2018 abstract gives the complete restated conjecture and identifies the original article in its bibliography.",
+        "revision": "4851d62abbd075803d2c9a43a62815c05bd073d4",
+        "sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051"
+      },
+      "state": "preparing",
+      "target_digest": "fd67b0796bbca9bed21c5231e8b565686144eb919748fe94c8c9ea65e47423a6"
+    }
+  }
 }
