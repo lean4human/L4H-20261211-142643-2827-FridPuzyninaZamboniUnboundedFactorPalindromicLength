@@ -24,6 +24,30 @@
           "value": "解决该猜想将确定每个非最终周期无限词的因子在最短回文分解中是否需要任意多的回文块，揭示全体因子的回文长度界与最终周期性之间的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive period excludes the identity shift. The positive factor length excludes the empty factor, whose empty decomposition has count zero. Budget zero and factor start zero are both allowed.",
+        "correspondence": {
+          "conclusion": "For every natural-number bound there is a nonempty factor whose palindromic length is strictly greater than the bound.",
+          "correspondence": "For any selected factor, its singleton blocks provide one admissible decomposition. All admissible block counts exceed the budget exactly when their minimum exceeds it.",
+          "definitions": "Natural-number indexing presents a one-sided infinite word. A finite factor is the list of successive letters from its start. Palindromic length is the minimum count of nonempty palindrome blocks forming that list.",
+          "hypotheses": "The word is not ultimately periodic. The period in the negated existence condition is positive and must work at every index from the eventual start onward.",
+          "reviewer": "site-review-oATpLYk9euRpFkR01AKAZHH1HvYSwviIjpzKsEBu8CY",
+          "scope": "This is the general conjecture restated on printed page nine. The same contribution’s even and odd Fibonacci-prefix questions use a fixed word and prescribed prefix lengths.",
+          "source_statement": "Printed page nine of Anna E. Frid’s 2018 Numeration abstract states Conjecture One for the factors of every infinite word that is not ultimately periodic."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses standard natural-number, function and list operations. The target definition needs no external theorem.",
+        "domains": "The given alphabet supplies the letters. Words are functions on the natural numbers, and finite words and their ordered decompositions are represented as lists.",
+        "evidence": {
+          "audit_sha256": "e42aebc741c05c2fabdd5419cc9f8b3bba71b4d9ce7139d1d8e922aaee3366af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "402b4010e2e64805ad1a08c5a535b27a85148e4294b005799101ac41b825690b"
+        },
+        "nonvacuity": "One-letter decompositions exist for every finite factor. The binary word that marks exactly the powers of two has no eventual period.",
+        "preparer": "site-publication-4851d62abbd075803d2c9a43a62815c05bd073d4",
+        "reviewer": "site-review-oATpLYk9euRpFkR01AKAZHH1HvYSwviIjpzKsEBu8CY",
+        "source_sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051",
+        "target_digest": "fd67b0796bbca9bed21c5231e8b565686144eb919748fe94c8c9ea65e47423a6"
+      },
       "source": {
         "authors": [
           "Anna E. Frid",
@@ -36,7 +60,7 @@
         "revision": "4851d62abbd075803d2c9a43a62815c05bd073d4",
         "sha256": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd67b0796bbca9bed21c5231e8b565686144eb919748fe94c8c9ea65e47423a6"
     }
   }

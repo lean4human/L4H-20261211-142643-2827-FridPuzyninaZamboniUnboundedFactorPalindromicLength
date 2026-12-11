@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty alphabet has no infinite word. A singleton alphabet yields only a constant word, which has period one and falls outside the hypothesis.",
+      "clause": "infinite-word",
+      "conclusion": "The assertion of unboundedness applies to the factors of each word supplied to the initial universal quantifiers.",
+      "definitions": "A word is a function from the natural numbers to the alphabet, so its values give successive letters starting at index zero.",
+      "dependencies": "The target uses natural numbers and ordinary function types from the imported Mathlib environment.",
+      "hypotheses": "The word must have the specified function type. The later hypothesis is failure of ultimate periodicity. The restatement gives no explicit alphabet size or recurrence condition.",
+      "nonvacuity": "On a two-letter alphabet, marking exactly the powers of two gives a non-ultimately-periodic word. The gaps between marked positions grow beyond every positive period.",
+      "quantifiers": "The target quantifies over each alphabet and every one-sided infinite word on it. The budget is quantified after the test for ultimate periodicity.",
+      "scope_and_credit": "Anna E. Frid restates the conjecture on printed page nine and explicitly credits the 2013 joint article with Svetlana Puzynina and Luca Q. Zamboni.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual start of zero permits plain periodicity. A later start also covers words with a periodic tail and an arbitrary initial segment.",
+      "clause": "ultimate-periodicity",
+      "conclusion": "The unboundedness assertion applies when no common start and positive period exist. The factor witnessing the bound has a separately quantified start.",
+      "definitions": "The equality compares the letter at an index plus the period with the letter at that index. The inequality on the index allows an arbitrary finite initial segment.",
+      "dependencies": "The definition uses natural-number addition, order, equality of letters and negated existential quantification.",
+      "hypotheses": "The implication assumes failure of ultimate periodicity. Zero is excluded as a period, and the periodic equality is tested from the eventual start onward.",
+      "nonvacuity": "A marked power of two past a proposed start, with its next gap larger than the proposed period, exhibits a mismatch in the binary example.",
+      "quantifiers": "Ultimate periodicity requires a natural-number start and a positive natural-number period that work for every later index. The target negates this entire existence assertion.",
+      "scope_and_credit": "The negation matches the phrase not ultimately periodic in the 2018 restatement. The paragraph after the conjecture identifies the original proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one gives a single letter. An empty factor has palindromic length zero and could never exceed a natural-number budget.",
+      "clause": "positive-contiguous-factor",
+      "conclusion": "A witness is a contiguous finite factor at an arbitrary start. A start of zero is permitted and other starts are available as well.",
+      "definitions": "Mapping the range of the length adds the start to every offset from zero through length minus one. Flattening the blocks must give those letters in that order.",
+      "dependencies": "The standard list operations for the range, mapping and flattening implement the positions and ordered concatenation.",
+      "hypotheses": "The length is strictly positive. The start is a natural number with no further restriction, and every indexed letter exists because the word is infinite.",
+      "nonvacuity": "For any existing infinite word, a factor of length one exists at every natural-number start and has a one-block palindromic decomposition.",
+      "quantifiers": "For each natural-number budget, the start and length are existentially quantified together before quantification over decompositions. A fresh factor may be chosen for each budget.",
+      "scope_and_credit": "Printed page nine says factors in the general conjecture. Printed page twelve specifies Fibonacci prefixes in the separate Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing empty blocks preserves the concatenation and cannot increase the block count. The empty block list flattens to the empty factor.",
+      "clause": "palindromic-length",
+      "conclusion": "Every admissible list has strictly more blocks than the budget exactly when the least admissible block count is strictly larger than the budget.",
+      "definitions": "A block qualifies when it is nonempty and its reversal equals itself. The length of the block list counts the terms in the ordered concatenation.",
+      "dependencies": "The target uses lists, reversal, equality and natural-number order. The correspondence with a minimum uses singleton decompositions and well-ordering.",
+      "hypotheses": "Only block lists whose concatenation equals the selected factor and all of whose blocks are nonempty palindromes contribute to the minimum.",
+      "nonvacuity": "Decomposition into one-letter palindromes always qualifies. The set of possible natural-number counts is therefore nonempty and has a least count.",
+      "quantifiers": "The assertion tests every finite list of blocks for the selected factor. The flattening condition and the condition on each member of the list precede the bound on the count.",
+      "scope_and_credit": "The definition immediately before Conjecture One in Frid’s 2018 abstract takes the least number of palindromes concatenating to the finite word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Budget zero is included and is witnessed by a single letter. If a proposed witness has length at most the budget, its singleton decomposition fails the strict bound.",
+      "clause": "unboundedness",
+      "conclusion": "Unbounded means no finite common upper bound works for the factors of the word. Equality with the proposed budget does not witness unboundedness.",
+      "definitions": "The strict comparison of the budget with the block-list length encodes the strict lower bound on the palindromic length of the factor.",
+      "dependencies": "The frozen target imports only Mathlib. The correspondence uses the definitions in the target and the minimum interpretation given in the source.",
+      "hypotheses": "The target assumes failure of ultimate periodicity and permits all finite consecutive factors. The premise imposes neither power-freeness nor a Sturmian condition.",
+      "nonvacuity": "The existence of letter-by-letter decompositions prevents a vacuous lower bound. The binary example supplies a word meeting the premise.",
+      "quantifiers": "Each non-ultimately-periodic infinite word and each natural-number budget require a positive-length factor. Every valid decomposition of that same factor must exceed the budget.",
+      "scope_and_credit": "Frid, Puzynina and Zamboni are the original proposers identified by the 2018 restatement. The reported power-free proof and the exact Fibonacci-prefix result cover narrower claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "402b4010e2e64805ad1a08c5a535b27a85148e4294b005799101ac41b825690b",
+  "repository": "lean4human/L4H-20261211-142643-2827-FridPuzyninaZamboniUnboundedFactorPalindromicLength",
+  "reviewer_operation": "site-review-oATpLYk9euRpFkR01AKAZHH1HvYSwviIjpzKsEBu8CY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture One on printed page nine of Frid’s 2018 abstract supplies the universal infinite-word domain, the failure of ultimate periodicity, and unbounded palindromic length over factors. The preceding definition supplies the minimum over palindromic concatenations. The bilingual text and the frozen Lean clauses preserve these conditions, quantify the bound before choosing a contiguous factor, and express the minimum bound through every admissible decomposition. The paragraph that follows attributes the conjecture to Frid, Puzynina and Zamboni in 2013 and identifies their power-free case as partial. The Fibonacci-prefix conjecture is separately stated on printed page twelve.",
+  "source_digest": "6c5282d402f875842f52d438108129112a7a0b0edab338c6e891c586fc717051",
+  "target_id": "proposition"
+}
